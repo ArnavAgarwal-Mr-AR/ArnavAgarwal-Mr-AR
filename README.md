@@ -13,9 +13,7 @@
 &nbsp; / &nbsp;
 <a href="https://www.linkedin.com/in/arnav-agarwal-571a59243/">LINKEDIN</a>
 &nbsp; / &nbsp;
-<a href="https://arnavagarwal2.substack.com/">SUBSTACK</a>
-&nbsp; / &nbsp;
-<a href="mailto:arumynameis@gmail.com">CONTACT</a>
+<a href="https://arnavtalks.substack.com/">SUBSTACK</a>
 
 </div>
 
