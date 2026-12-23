@@ -1,0 +1,38 @@
+name: Update 3D Contribution Terrain
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-contrib-3d:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate 3D Gradient-Boosted Contribution SVG
+        env:
+          CONTRIB_TOKEN: ${{ secrets.CONTRIB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ArnavAgarwal-Mr-AR
+        run: python scripts/generate_3d_contrib.py
+
+      - name: Commit updated SVG if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet assets/contrib-3d.svg; then
+            git add assets/contrib-3d.svg
+            git commit -m "chore: refresh 3D contribution terrain"
+            git push
+          fi

@@ -1,0 +1,122 @@
+<svg width="1200" height="215" viewBox="0 0 1200 215" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pipeBg" x1="0" y1="0" x2="1200" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070D18"/>
+      <stop offset="50%" stop-color="#0C1729"/>
+      <stop offset="100%" stop-color="#070D18"/>
+    </linearGradient>
+    <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="packetGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="2.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="pipeGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1E293B" stroke-width="0.5" stroke-opacity="0.35"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .mono { font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; }
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .step-1 { animation: cardFocus 6s ease-in-out 0s infinite; }
+    .step-2 { animation: cardFocus 6s ease-in-out 1.5s infinite; }
+    .step-3 { animation: cardFocus 6s ease-in-out 3s infinite; }
+    .step-4 { animation: cardFocus 6s ease-in-out 4.5s infinite; }
+    .dash-flow {
+      stroke-dasharray: 5 5;
+      animation: march 1.4s linear infinite;
+    }
+    @keyframes cardFocus {
+      0%, 100% { stroke-opacity: 0.45; }
+      25% { stroke-opacity: 1; }
+    }
+    @keyframes march {
+      to { stroke-dashoffset: -20; }
+    }
+  </style>
+
+  <!-- Container -->
+  <rect width="1200" height="215" rx="12" fill="url(#pipeBg)"/>
+  <rect width="1200" height="215" rx="12" fill="url(#pipeGrid)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="213.5" rx="11.5" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header Label -->
+  <text x="32" y="30" fill="#64748B" font-size="10.5" letter-spacing="1.6" class="mono">SYSTEM ARCHITECTURE // HOW RESEARCH BECOMES PRODUCTION INFRASTRUCTURE</text>
+  <text x="1032" y="30" fill="#38BDF8" font-size="10" letter-spacing="1" class="mono">END-TO-END PIPELINE</text>
+
+  <!-- Connector Paths -->
+  <line x1="274" y1="118" x2="326" y2="118" stroke="#38BDF8" stroke-width="1.5" class="dash-flow"/>
+  <line x1="566" y1="118" x2="618" y2="118" stroke="#2DD4BF" stroke-width="1.5" class="dash-flow"/>
+  <line x1="858" y1="118" x2="910" y2="118" stroke="#F59E0B" stroke-width="1.5" class="dash-flow"/>
+
+  <!-- Arrowheads -->
+  <polygon points="325,113 333,118 325,123" fill="#38BDF8"/>
+  <polygon points="617,113 625,118 617,123" fill="#2DD4BF"/>
+  <polygon points="909,113 917,118 909,123" fill="#F59E0B"/>
+
+  <!-- Traveling Signal Packets across the entire pipeline -->
+  <circle r="3.5" fill="#38BDF8" filter="url(#packetGlow)">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 274 118 L 328 118"/>
+  </circle>
+  <circle r="3.5" fill="#2DD4BF" filter="url(#packetGlow)">
+    <animateMotion dur="2.2s" begin="0.7s" repeatCount="indefinite" path="M 566 118 L 620 118"/>
+  </circle>
+  <circle r="3.5" fill="#F59E0B" filter="url(#packetGlow)">
+    <animateMotion dur="2.2s" begin="1.4s" repeatCount="indefinite" path="M 858 118 L 912 118"/>
+  </circle>
+
+  <!-- STAGE 01: INGESTION & SIGNAL -->
+  <g transform="translate(32, 48)">
+    <rect width="242" height="140" rx="10" fill="#0B1526" stroke="#38BDF8" stroke-width="1.3" class="step-1"/>
+    <rect x="0" y="0" width="242" height="3" rx="1.5" fill="#38BDF8"/>
+    <text x="18" y="28" fill="#38BDF8" font-size="10.5" font-weight="600" letter-spacing="1.2" class="mono">01 // SIGNAL INGESTION</text>
+    <text x="18" y="54" fill="#F1F5F9" font-size="15.5" font-weight="700" class="sans">Unstructured Data</text>
+    <text x="18" y="78" fill="#94A3B8" font-size="10.8" class="sans">SEC 10-K/10-Q filings, order flow,</text>
+    <text x="18" y="95" fill="#94A3B8" font-size="10.8" class="sans">video frames, speech &amp; market feeds.</text>
+    <rect x="18" y="110" width="206" height="20" rx="4" fill="#08101E" stroke="#1E293B" stroke-width="0.8"/>
+    <text x="26" y="123.5" fill="#7DD3FC" font-size="9" class="mono">yfinance · Whisper · PaddleOCR</text>
+  </g>
+
+  <!-- STAGE 02: NEURAL REPRESENTATION -->
+  <g transform="translate(332, 48)">
+    <rect width="234" height="140" rx="10" fill="#0B1526" stroke="#2DD4BF" stroke-width="1.3" class="step-2"/>
+    <rect x="0" y="0" width="234" height="3" rx="1.5" fill="#2DD4BF"/>
+    <text x="18" y="28" fill="#2DD4BF" font-size="10.5" font-weight="600" letter-spacing="1.2" class="mono">02 // REPRESENTATION</text>
+    <text x="18" y="54" fill="#F1F5F9" font-size="15.5" font-weight="700" class="sans">Neural &amp; Hybrid RAG</text>
+    <text x="18" y="78" fill="#94A3B8" font-size="10.8" class="sans">Domain transformers, dense+BM25</text>
+    <text x="18" y="95" fill="#94A3B8" font-size="10.8" class="sans">indexing &amp; cross-modal embeddings.</text>
+    <rect x="18" y="110" width="198" height="20" rx="4" fill="#08101E" stroke="#1E293B" stroke-width="0.8"/>
+    <text x="26" y="123.5" fill="#5EEAD4" font-size="9" class="mono">FinBERT · CLIP · Qdrant · BM25</text>
+  </g>
+
+  <!-- STAGE 03: AGENTIC REASONING -->
+  <g transform="translate(624, 48)">
+    <rect width="234" height="140" rx="10" fill="#0B1526" stroke="#818CF8" stroke-width="1.3" class="step-3"/>
+    <rect x="0" y="0" width="234" height="3" rx="1.5" fill="#818CF8"/>
+    <text x="18" y="28" fill="#A5B4FC" font-size="10.5" font-weight="600" letter-spacing="1.2" class="mono">03 // AGENTIC LAYER</text>
+    <text x="18" y="54" fill="#F1F5F9" font-size="15.5" font-weight="700" class="sans">Reasoning &amp; Agents</text>
+    <text x="18" y="78" fill="#94A3B8" font-size="10.8" class="sans">Stateful agent graphs, prompt</text>
+    <text x="18" y="95" fill="#94A3B8" font-size="10.8" class="sans">optimization &amp; market simulations.</text>
+    <rect x="18" y="110" width="198" height="20" rx="4" fill="#08101E" stroke="#1E293B" stroke-width="0.8"/>
+    <text x="26" y="123.5" fill="#C7D2FE" font-size="9" class="mono">LangGraph · Multi-Agent · LLMs</text>
+  </g>
+
+  <!-- STAGE 04: DETERMINISTIC EXECUTION -->
+  <g transform="translate(916, 48)">
+    <rect width="252" height="140" rx="10" fill="#0B1526" stroke="#F59E0B" stroke-width="1.3" class="step-4"/>
+    <rect x="0" y="0" width="252" height="3" rx="1.5" fill="#F59E0B"/>
+    <text x="18" y="28" fill="#F59E0B" font-size="10.5" font-weight="600" letter-spacing="1.2" class="mono">04 // CAPITAL &amp; RISK</text>
+    <text x="18" y="54" fill="#F1F5F9" font-size="15.5" font-weight="700" class="sans">Execution &amp; Control</text>
+    <text x="18" y="78" fill="#94A3B8" font-size="10.8" class="sans">Backtesting, slippage realism, DCF</text>
+    <text x="18" y="95" fill="#94A3B8" font-size="10.8" class="sans">Monte Carlo &amp; portfolio guardrails.</text>
+    <rect x="18" y="110" width="216" height="20" rx="4" fill="#08101E" stroke="#1E293B" stroke-width="0.8"/>
+    <text x="26" y="123.5" fill="#FDE68A" font-size="9" class="mono">Decimal Ledger · Risk · FastAPI</text>
+  </g>
+</svg>

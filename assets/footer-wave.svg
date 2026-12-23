@@ -1,0 +1,59 @@
+<svg width="1200" height="128" viewBox="0 0 1200 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="footBg" x1="0" y1="0" x2="1200" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#060B14"/>
+      <stop offset="50%" stop-color="#0C172A"/>
+      <stop offset="100%" stop-color="#060B14"/>
+    </linearGradient>
+    <linearGradient id="waveCyan" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.08"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="waveGold" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.06"/>
+      <stop offset="50%" stop-color="#F59E0B" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.08"/>
+    </linearGradient>
+    <clipPath id="footClip">
+      <rect width="1200" height="128" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; }
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .w1 { animation: shiftWave 9s linear infinite; }
+    .w2 { animation: shiftWaveRev 13s linear infinite; }
+    @keyframes shiftWave {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-400px); }
+    }
+    @keyframes shiftWaveRev {
+      0% { transform: translateX(-400px); }
+      100% { transform: translateX(0px); }
+    }
+  </style>
+
+  <g clip-path="url(#footClip)">
+    <rect width="1200" height="128" fill="url(#footBg)"/>
+
+    <!-- Animated Signal Waves -->
+    <g class="w1">
+      <path d="M 0 88 Q 100 56 200 88 T 400 88 T 600 88 T 800 88 T 1000 88 T 1200 88 T 1400 88 T 1600 88" fill="none" stroke="#38BDF8" stroke-opacity="0.42" stroke-width="1.8"/>
+    </g>
+    <g class="w2">
+      <path d="M 0 98 Q 100 120 200 98 T 400 98 T 600 98 T 800 98 T 1000 98 T 1200 98 T 1400 98 T 1600 98" fill="none" stroke="#F59E0B" stroke-opacity="0.34" stroke-width="1.4"/>
+    </g>
+
+    <!-- Closing Statement -->
+    <text x="600" y="44" text-anchor="middle" fill="#F1F5F9" font-size="14.5" font-weight="600" letter-spacing="0.4" class="sans">
+      Models are only half the problem — the real edge lies in the systems, incentives, and economics around them.
+    </text>
+    <text x="600" y="70" text-anchor="middle" fill="#64748B" font-size="10.5" letter-spacing="2" class="mono">
+      VIT CHENNAI  →  SAMSUNG R&amp;D INDIA  →  STANDARD CHARTERED GBS
+    </text>
+
+    <rect x="0.75" y="0.75" width="1198.5" height="126.5" rx="11.5" stroke="#1E293B" stroke-width="1.5"/>
+  </g>
+</svg>
