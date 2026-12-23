@@ -391,19 +391,6 @@ A **semantic video discovery engine** that turns unstructured saved Instagram Re
 
 <br/>
 
-<!-- Footer -->
-<div align="center">
-
-<a href="https://arnav.ranmanch.com"><b>PORTFOLIO</b></a>
-&nbsp;&nbsp; ◇ &nbsp;&nbsp;
-<a href="https://www.linkedin.com/in/arnav-agarwal-571a59243/"><b>LINKEDIN</b></a>
-&nbsp;&nbsp; ◇ &nbsp;&nbsp;
-<a href="https://arnavtalks.substack.com/"><b>SUBSTACK</b></a>
-&nbsp;&nbsp; ◇ &nbsp;&nbsp;
-<a href="mailto:arnavagarwal.work1@gmail.com"><b>CONTACT</b></a>
-
-<br/>
-
 <img src="./assets/footer-wave.svg" alt="Arnav Agarwal — Applied AI & Quantitative Finance" width="100%"/>
 
 </div>
